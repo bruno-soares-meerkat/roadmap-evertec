@@ -1,0 +1,242 @@
+
+<style>
+  .gantt-wrap { padding: 16px 0; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  h3 { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin: 0 0 4px; }
+  .subtitle { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 18px; }
+  .sprint-group { margin-bottom: 22px; }
+  .sprint-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .sprint-label { font-size: 12px; font-weight: 500; color: var(--color-text-primary); }
+  .sprint-tag { font-size: 10px; padding: 2px 8px; border-radius: 8px; font-weight: 500; }
+  .tag-fund { background: #E6F1FB; color: #185FA5; }
+  .tag-prod { background: #EAF3DE; color: #3B6D11; }
+  .tag-comp { background: #FAEEDA; color: #854F0B; }
+  .tag-buf  { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+  @media (prefers-color-scheme: dark) {
+    .tag-fund { background: #0C447C; color: #B5D4F4; }
+    .tag-prod { background: #27500A; color: #C0DD97; }
+    .tag-comp { background: #633806; color: #FAC775; }
+  }
+  .row-dev { display: grid; grid-template-columns: 44px 1fr 1fr; gap: 4px; align-items: stretch; margin-bottom: 4px; }
+  .dev-label { font-size: 10px; font-weight: 500; padding-top: 7px; color: var(--color-text-secondary); white-space: nowrap; }
+  .cell { border-radius: 6px; padding: 6px 8px; font-size: 11px; line-height: 1.4; box-sizing: border-box; }
+  .cell b { display: block; font-weight: 500; margin-bottom: 2px; }
+  .cell span { font-size: 10px; opacity: 0.8; }
+  .cell-ft  { background: #E6F1FB; color: #0C447C; }
+  .cell-pt2 { background: #EAF3DE; color: #27500A; }
+  .cell-pt1 { background: #FAEEDA; color: #633806; }
+  .cell-tl  { background: #EEEDFE; color: #3C3489; }
+  .cell-you { background: #FAECE7; color: #712B13; }
+  @media (prefers-color-scheme: dark) {
+    .cell-ft  { background: #0C447C; color: #B5D4F4; }
+    .cell-pt2 { background: #27500A; color: #C0DD97; }
+    .cell-pt1 { background: #633806; color: #FAC775; }
+    .cell-tl  { background: #3C3489; color: #CECBF6; }
+    .cell-you { background: #712B13; color: #F5C4B3; }
+  }
+  .span2 { grid-column: span 2; }
+  .risk { font-size: 11px; background: var(--color-background-secondary); border-left: 3px solid #E24B4A; padding: 8px 10px; border-radius: 0 6px 6px 0; margin-top: 6px; color: var(--color-text-secondary); line-height: 1.5; }
+  .risk b { color: var(--color-text-primary); font-weight: 500; }
+  .divider { border: none; border-top: 1px solid var(--color-border-tertiary); margin: 20px 0 16px; }
+  .total-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+  .total-card { background: var(--color-background-secondary); border-radius: 8px; padding: 10px 14px; flex: 1; min-width: 110px; }
+  .total-card .num { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+  .total-card .lbl { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+</style>
+
+<div class="gantt-wrap">
+  <h3>Cronologia EvertecReg MVP</h3>
+  <p class="subtitle">Alocação por sprint de 2 semanas · estimativa com gordura embutida</p>
+
+  <div class="legend">
+    <div class="leg"><div class="leg-dot" style="background:#185FA5"></div>Dev full-time (FT)</div>
+    <div class="leg"><div class="leg-dot" style="background:#3B6D11"></div>Dev part-time #2 (PT2)</div>
+    <div class="leg"><div class="leg-dot" style="background:#854F0B"></div>Dev part-time #1 (PT1)</div>
+    <div class="leg"><div class="leg-dot" style="background:#993C1D"></div>Team Leader (você)</div>
+    <div class="leg"><div class="leg-dot" style="background:#534AB7"></div>Tech Lead consultivo (TL)</div>
+  </div>
+
+  <!-- SPRINT 0 -->
+  <div class="sprint-group">
+    <div class="sprint-header">
+      <span class="sprint-label">Sprint 0 · sem 1–2</span>
+      <span class="sprint-tag tag-fund">Fundação</span>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">FT</div>
+      <div class="cell cell-ft"><b>K8s + Argo CD</b><span>setup de infra, ambientes dev/staging, pipelines CI/CD</span></div>
+      <div class="cell cell-ft"><b>gRPC data accessor</b><span>serviço base de acesso a dados via gRPC para os workers</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT2</div>
+      <div class="cell cell-pt2 span2"><b>Keycloak → boilerplate Angular</b><span>Keycloak já está no ar — conectar auth ao projeto Angular, proteger rotas por perfil, sessão funcionando</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT1</div>
+      <div class="cell cell-pt1"><b>Spike Kafka local</b><span>tópicos ALTERACOES_CONFIG e EXEC_EXTRA, consumer básico rodando</span></div>
+      <div class="cell cell-pt1"><b>Refactor BACEN + CVM → gRPC</b><span>migrar scrapers da PoC para o novo contrato gRPC</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">você</div>
+      <div class="cell cell-you span2"><b>Schema PostgreSQL</b><span>tabelas: empresas, usuários, reguladores, fontes, publicações brutas, publicações curadas, logs de IA</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">TL</div>
+      <div class="cell cell-tl span2"><b>Review de arquitetura + decisões de schema</b><span>valida K8s, define padrão de repo, revisa gRPC e Kafka — foco nas dependências da semana 3+</span></div>
+    </div>
+  </div>
+
+  <!-- SPRINT 1-2 -->
+  <div class="sprint-group">
+    <div class="sprint-header">
+      <span class="sprint-label">Sprints 1–2 · sem 3–6</span>
+      <span class="sprint-tag tag-fund">Fundação</span>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">FT</div>
+      <div class="cell cell-ft"><b>Kafka tópicos + consumers base</b><span>infraestrutura de mensageria funcional com os tópicos do MVP</span></div>
+      <div class="cell cell-ft"><b>Scraping expandido</b><span>ANBIMA, ANPD e ABRASF novos + BACEN/CVM já refatorados</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT2</div>
+      <div class="cell cell-pt2"><b>Backoffice Evertec backend</b><span>CRUD: empresas, super admin, reguladores, fontes, módulos</span></div>
+      <div class="cell cell-pt2"><b>Admin Empresa backend</b><span>CRUD: produtos, usuários, áreas, regras de negócio, integração Jira</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT1</div>
+      <div class="cell cell-pt1"><b>Backoffice Evertec frontend</b><span>Angular: módulos, clientes, reguladores e fontes</span></div>
+      <div class="cell cell-pt1"><b>Front config. de scraping</b><span>Angular: execuções, parâmetros, horários e descartes — visível para Evertec logo na sprint 2</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">você</div>
+      <div class="cell cell-you span2"><b>Refinamento de backlog + critérios de aceite</b><span>quebra as tasks das sprints 3–4 com escopos fechados; prepara briefing de curadoria para a Evertec</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">TL</div>
+      <div class="cell cell-tl span2"><b>Retros + review de PRs críticos</b><span>Kafka, schema e gRPC — os três pontos de maior risco de acoplamento</span></div>
+    </div>
+  </div>
+
+  <!-- SPRINT 3-4 -->
+  <div class="sprint-group">
+    <div class="sprint-header">
+      <span class="sprint-label">Sprints 3–4 · sem 7–10</span>
+      <span class="sprint-tag tag-fund">Fundação</span>
+      <span class="sprint-tag tag-prod">Produto</span>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">FT</div>
+      <div class="cell cell-ft"><b>Router de reguladores</b><span>.NET: publicações curadas → fila Kafka do regulador correto</span></div>
+      <div class="cell cell-ft"><b>ROUTER_ASSINATURA</b><span>.NET: consolida eventos por cliente, filtra por módulo contratado</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT2</div>
+      <div class="cell cell-pt2"><b>Spike RAG automático</b><span>API Confluence, auth, estratégia de diff e reindexação</span></div>
+      <div class="cell cell-pt2"><b>RAG automático: implementação</b><span>cronjob que atualiza pgvector a partir do Confluence</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT1</div>
+      <div class="cell cell-pt1 span2"><b>Front de curadoria</b><span>tabela editável, status de execução, botões gravar/aprovar lote, modal duplo-clique, reexecução manual</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">você</div>
+      <div class="cell cell-you span2"><b>Alinhamento com Evertec + validação do fluxo de curadoria</b><span>walkthrough da tela de curadoria com o time operacional; coleta de feedback antes de travar o design</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">TL</div>
+      <div class="cell cell-tl span2"><b>Review: Router + RAG</b><span>prioridade máxima das 8h desse mês — as duas peças mais críticas do MVP</span></div>
+    </div>
+    <div class="risk">⚠️ <b>Maior risco aqui:</b> o spike do RAG pode revelar bloqueios de acesso ao Confluence da Evertec (WAF, permissões, rate limit). Reserve buffer de até 1 sprint extra antes de considerar esse épico concluído.</div>
+  </div>
+
+  <!-- SPRINT 5-6 -->
+  <div class="sprint-group">
+    <div class="sprint-header">
+      <span class="sprint-label">Sprints 5–6 · sem 11–14</span>
+      <span class="sprint-tag tag-prod">Produto</span>
+      <span class="sprint-tag tag-comp">Complemento</span>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">FT</div>
+      <div class="cell cell-ft"><b>Notificações por e-mail</b><span>SMTP: plain text, threshold Médio+, canal configurado por empresa</span></div>
+      <div class="cell cell-ft"><b>Testes de integração E2E</b><span>fluxo completo: scraping → curadoria → análise → card Jira</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT2</div>
+      <div class="cell cell-pt2"><b>Análise de impacto: evolução MVP</b><span>formato de resumo configurável + integração ROUTER_ASSINATURA</span></div>
+      <div class="cell cell-pt2"><b>Persistência e rastreabilidade</b><span>resultados de análise no banco relacional, log de IA no tópico LOGs_IA</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT1</div>
+      <div class="cell cell-pt1"><b>Admin Empresa frontend</b><span>Angular: produtos, usuários, áreas, regras de negócio e integração Jira</span></div>
+      <div class="cell cell-pt1"><b>Front manutenção do cliente</b><span>alterar master, revisar áreas/produtos, área de descarte consolidada</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">você</div>
+      <div class="cell cell-you span2"><b>Validação dos critérios de aceite do MVP (seção 11 do PRD)</b><span>checa cada critério com o time; define go/no-go para o onboarding do cliente piloto</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">TL</div>
+      <div class="cell cell-tl span2"><b>Review final de arquitetura antes do piloto</b><span>segurança, secrets, performance mínima aceitável, saúde dos consumers Kafka</span></div>
+    </div>
+  </div>
+
+  <!-- SPRINT 7 -->
+  <div class="sprint-group">
+    <div class="sprint-header">
+      <span class="sprint-label">Sprint 7 · sem 15–16</span>
+      <span class="sprint-tag tag-comp">Complemento</span>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">FT</div>
+      <div class="cell cell-ft span2"><b>Tela de Execuções e Logs</b><span>histórico de execuções, filtros por data/regulador/status — substitui formalmente o Google Exporter</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT2</div>
+      <div class="cell cell-pt2 span2"><b>Testes + ajustes de performance</b><span>queries, consumo de tokens LLM, saúde dos consumers, retry de scraping</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">PT1</div>
+      <div class="cell cell-pt1 span2"><b>Refinamentos de UX</b><span>polish nas telas com base em feedback do time da Evertec pós-walkthroughs</span></div>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label">você</div>
+      <div class="cell cell-you span2"><b>Preparação do onboarding do cliente piloto</b><span>documentação de setup para o Admin Empresa; briefing de uso da curadoria para o operador Evertec</span></div>
+    </div>
+  </div>
+
+  <!-- BUFFER -->
+  <div class="sprint-group">
+    <div class="sprint-header">
+      <span class="sprint-label">Buffer · sem 17–20</span>
+      <span class="sprint-tag tag-buf">Folga planejada</span>
+    </div>
+    <div class="row-dev">
+      <div class="dev-label"></div>
+      <div class="cell span2" style="background:var(--color-background-secondary);color:var(--color-text-secondary)"><span>Absorção de imprevistos dos sprints 3–4 (RAG, Router), validação com o cliente piloto e ajustes pré-go-live. Não é sprint de feature nova — é estabilização e 30 dias de piloto monitorado.</span></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="total-row">
+    <div class="total-card">
+      <div class="num">~20 sem</div>
+      <div class="lbl">Duração total com buffer</div>
+    </div>
+    <div class="total-card">
+      <div class="num">7 épicos</div>
+      <div class="lbl">Fundação + Produto entregues</div>
+    </div>
+    <div class="total-card">
+      <div class="num">30 dias</div>
+      <div class="lbl">Piloto antes de avançar ao SaaS</div>
+    </div>
+    <div class="total-card">
+      <div class="num">8h/mês</div>
+      <div class="lbl">TL — focar em Router e RAG</div>
+    </div>
+  </div>
+</div>
