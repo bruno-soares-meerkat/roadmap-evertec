@@ -1,0 +1,8 @@
+name: shield-live-test
+# Teste do Meerkat Shield: Action sem pin DE PROPOSITO. So workflow_dispatch: nunca roda sozinho.
+on: workflow_dispatch
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4

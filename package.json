@@ -1,0 +1,6 @@
+{
+  "name": "fixture-next-vulnerable",
+  "private": true,
+  "description": "Fixture do harness (Appendix A): next 15.2.2, afetado por CVE-2025-29927 (GHSA-f82v-jwr5-mffw). NUNCA instalar.",
+  "dependencies": { "next": "15.2.2", "react": "19.0.0", "react-dom": "19.0.0" }
+}
